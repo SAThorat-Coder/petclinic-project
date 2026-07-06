@@ -1,0 +1,28 @@
+<configuration>
+
+    <!-- FILE APPENDER -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>/var/log/petclinic/app.log</file>
+        <append>true</append>
+
+        <!-- ✅ JSON FORMAT (THIS FIXES EVERYTHING) -->
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+    </appender>
+
+    <!-- ROOT LOGGER -->
+    <root level="INFO">
+        <appender-ref ref="FILE"/>
+    </root>
+
+    <!-- Hibernate SQL logs -->
+    <logger name="org.hibernate.SQL" level="DEBUG" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Bind parameters -->
+    <logger name="org.hibernate.type.descriptor.sql" level="TRACE" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+</configuration>
+
